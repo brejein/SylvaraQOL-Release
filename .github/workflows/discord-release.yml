@@ -13,25 +13,16 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           VERSION="${{ github.event.release.tag_name }}"
-          BODY="${{ github.event.release.body }}"
           URL="${{ github.event.release.html_url }}"
-          REPO="${{ github.repository }}"
-
-          # Escape newlines and quotes in body for JSON
-          BODY_ESCAPED=$(echo "$BODY" | sed 's/\\/\\\\/g' | sed 's/"/\\"/g' | awk '{printf "%s\\n", $0}')
+          NOTES="${{ github.event.release.body }}"
 
           curl -s -H "Content-Type: application/json" \
             -d "{
               \"embeds\": [{
-                \"title\": \"🚀 SylvaraQOL ${VERSION} Released!\",
-                \"description\": \"${BODY_ESCAPED}\",
+                \"title\": \"SylvaraQOL ${VERSION} Released!\",
+                \"description\": \"${NOTES}\",
                 \"url\": \"${URL}\",
-                \"color\": 5763719,
-                \"fields\": [
-                  {\"name\": \"📦 Version\", \"value\": \"${VERSION}\", \"inline\": true},
-                  {\"name\": \"📁 Repo\", \"value\": \"${REPO}\", \"inline\": true}
-                ],
-                \"footer\": {\"text\": \"SylvaraQOL • github.com/${REPO}\"}
+                \"color\": 5763719
               }]
             }" \
-            "$https://discord.com/api/webhooks/1504472653409554443/74-pOJRlY0d3XY_-RLDLewYpgxAL7Eb7t-yBDn78qIBlPxVNObXuPbIokhyjDz8UubBd"
+            "$DISCORD_WEBHOOK_URL"
