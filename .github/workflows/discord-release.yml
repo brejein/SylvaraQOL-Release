@@ -1,9 +1,7 @@
 name: Notify Discord on Release
-
 on:
   release:
     types: [published]
-
 jobs:
   notify:
     runs-on: ubuntu-latest
@@ -15,9 +13,9 @@ jobs:
           VERSION="${{ github.event.release.tag_name }}"
           URL="${{ github.event.release.html_url }}"
           NOTES="${{ github.event.release.body }}"
-
           curl -s -H "Content-Type: application/json" \
             -d "{
+              \"content\": \"@everyone\",
               \"embeds\": [{
                 \"title\": \"SylvaraQOL ${VERSION} Released!\",
                 \"description\": \"${NOTES}\",
